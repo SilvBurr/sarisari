@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juan's Sari-Sari Store</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f4f4;
+    margin:0;
+}
+
+header{
+    background:#2e8b57;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:20px auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#2e8b57;
+    color:white;
+}
+
+input[type=number]{
+    width:60px;
+    padding:5px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 20px;
+    background:#2e8b57;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#256f47;
+}
+
+#total{
+    font-size:22px;
+    font-weight:bold;
+    color:green;
+    margin-top:20px;
+}
+
+#message{
+    margin-top:20px;
+    font-size:20px;
+    color:blue;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>🛒 Juan's Sari-Sari Store</h1>
+<p>Affordable Groceries for Everyone</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Products</h2>
+
+<table>
+
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Quantity</th>
+</tr>
+
+<tr>
+<td>Instant Noodles</td>
+<td>₱18</td>
+<td><input type="number" id="noodles" value="0" min="0"></td>
+</tr>
+
+<tr>
+<td>Soft Drinks</td>
+<td>₱25</td>
+<td><input type="number" id="drink" value="0" min="0"></td>
+</tr>
+
+<tr>
+<td>Biscuits</td>
+<td>₱12</td>
+<td><input type="number" id="biscuit" value="0" min="0"></td>
+</tr>
+
+<tr>
+<td>Coffee Sachet</td>
+<td>₱10</td>
+<td><input type="number" id="coffee" value="0" min="0"></td>
+</tr>
+
+<tr>
+<td>Rice (1 kg)</td>
+<td>₱60</td>
+<td><input type="number" id="rice" value="0" min="0"></td>
+</tr>
+
+<tr>
+<td>Shampoo Sachet</td>
+<td>₱8</td>
+<td><input type="number" id="shampoo" value="0" min="0"></td>
+</tr>
+
+</table>
+
+<button onclick="calculateTotal()">Calculate Total</button>
+
+<div id="total">Total: ₱0</div>
+
+<button onclick="buyItems()">Buy</button>
+
+<div id="message"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function calculateTotal(){
+
+let total = 0;
+
+total += Number(document.getElementById("noodles").value) * 18;
+total += Number(document.getElementById("drink").value) * 25;
+total += Number(document.getElementById("biscuit").value) * 12;
+total += Number(document.getElementById("coffee").value) * 10;
+total += Number(document.getElementById("rice").value) * 60;
+total += Number(document.getElementById("shampoo").value) * 8;
+
+document.getElementById("total").innerHTML = "Total: ₱" + total;
+
+return total;
+}
+
+function buyItems(){
+
+let total = calculateTotal();
+
+if(total == 0){
+    document.getElementById("message").innerHTML =
+    "⚠ Please select at least one product.";
+    document.getElementById("message").style.color="red";
+    return;
+}
+
+document.getElementById("message").innerHTML =
+"✅ Purchase Successful! Thank you for shopping at Juan's Sari-Sari Store.";
+
+document.getElementById("message").style.color="green";
+
+document.querySelectorAll("input[type=number]").forEach(function(item){
+item.value=0;
+});
+
+document.getElementById("total").innerHTML="Total: ₱0";
+
+}
+
+</script>
+
+</body>
+</html>
